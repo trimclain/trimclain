@@ -58,14 +58,16 @@ jobs:
         with:
           options: user=${{ github.repository_owner }}&theme=tokyonight
           path: dist/streak-dark.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          # Personal token (repo, read:user) so private repos and contributions count.
+          token: ${{ secrets.PROFILE_STATS_TOKEN }}
 
       - name: Generate light streak stats
         uses: DenverCoder1/github-readme-streak-stats@v1
         with:
           options: user=${{ github.repository_owner }}&theme=buefy
           path: dist/streak.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          # Personal token (repo, read:user) so private repos and contributions count.
+          token: ${{ secrets.PROFILE_STATS_TOKEN }}
 
       - name: Upload streak graphics
         uses: actions/upload-artifact@v7
@@ -112,7 +114,8 @@ jobs:
       # When adding a card, also add its corresponding image URLs to README.md.
       - name: Generate cards
         env:
-          PAT_1: ${{ secrets.GITHUB_TOKEN }}
+          # Personal token (repo, read:user) so private repos and contributions count.
+          PAT_1: ${{ secrets.PROFILE_STATS_TOKEN }}
           FETCH_MULTI_PAGE_STARS: "10"
           # Empty uses the core library installed above instead of running
           # npm install again for every card (the action defaults to "v2").
