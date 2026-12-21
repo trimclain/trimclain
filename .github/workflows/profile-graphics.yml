@@ -157,20 +157,47 @@ jobs:
             pin pin-trimclain-pctl-buefy.svg username=trimclain&repo=pctl&theme=buefy
             pin pin-trimclain-pctl-default.svg username=trimclain&repo=pctl
         run: |
-          mkdir -p dist
-          failed=0
+          mkdir -p dist logs
+          # Cards mostly wait on the GitHub API, so render several at once.
+          max_parallel=8
+
+          # Render one card. A failure is recorded instead of returned so it
+          # cannot stop the remaining cards.
+          render() {
+            local card=$1 file=$2 options=$3
+            if ! INPUT_CARD="$card" INPUT_OPTIONS="$options" INPUT_PATH="dist/$file" \
+                GITHUB_OUTPUT=/dev/null node .renderer/index.js \
+                < /dev/null > "logs/$file.log" 2>&1; then
+              rm -f "dist/$file"
+              touch "logs/$file.failed"
+            fi
+          }
+
+          files=()
+          running=0
           while read -r card file options; do
             [ -n "$card" ] || continue
+            files+=("$file")
+            if [ "$running" -ge "$max_parallel" ]; then
+              wait -n
+              running=$((running - 1))
+            fi
+            render "$card" "$file" "$options" &
+            running=$((running + 1))
+          done <<< "$CARDS"
+          wait
+
+          # Print each card's log in list order so parallel output stays readable.
+          failed=0
+          for file in "${files[@]}"; do
             echo "::group::$file"
-            # A failed card must not stop the remaining ones.
-            if ! INPUT_CARD="$card" INPUT_OPTIONS="$options" INPUT_PATH="dist/$file" \
-                GITHUB_OUTPUT=/dev/null node .renderer/index.js < /dev/null; then
+            cat "logs/$file.log"
+            echo "::endgroup::"
+            if [ -e "logs/$file.failed" ]; then
               echo "::error::Failed to generate $file"
-              rm -f "dist/$file"
               failed=1
             fi
-            echo "::endgroup::"
-          done <<< "$CARDS"
+          done
           exit "$failed"
 
       # Upload whatever succeeded, even if some cards failed.
