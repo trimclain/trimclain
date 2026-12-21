@@ -38,7 +38,7 @@ jobs:
 
       # Artifacts transfer SVGs to the publisher; they are not the README image URLs.
       - name: Upload snake graphics
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: profile-graphics-snake
           path: dist/*.svg
@@ -68,7 +68,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload streak graphics
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: profile-graphics-streak
           path: dist/*.svg
@@ -85,7 +85,7 @@ jobs:
       # Install the card renderer once instead of once per card. This runs the
       # same code as stats-organization/github-readme-stats-action@v2.
       - name: Check out card renderer
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: stats-organization/github-readme-stats-action
           ref: v2
@@ -93,12 +93,12 @@ jobs:
           persist-credentials: false
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           package_json_file: .renderer/package.json
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .renderer/package.json
 
@@ -176,7 +176,7 @@ jobs:
       # Upload whatever succeeded, even if some cards failed.
       - name: Upload stats cards
         if: ${{ always() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: profile-graphics-readme-stats
           path: dist/*.svg
@@ -195,7 +195,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Download generated graphics
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           # All uploads must use this prefix and unique SVG filenames.
           pattern: profile-graphics-*
