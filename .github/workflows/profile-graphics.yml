@@ -76,147 +76,111 @@ jobs:
           retention-days: 1
 
   readme-stats:
-    name: Generate ${{ matrix.file }}
+    name: Generate README stats cards
     permissions:
       contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      # A failed card must not cancel the remaining variants.
-      fail-fast: false
-      # Limit simultaneous API requests and runner usage.
-      max-parallel: 4
-      # Each entry produces one SVG: 12 cards, each with dark, light, and default variants.
-      # Keep options separate: some variants intentionally have different settings.
-      # When adding a card, also add its corresponding image URLs to README.md.
-      matrix:
-        include:
-        - card: stats
-          file: stats-tokyonight.svg
-          options: username=trimclain&theme=tokyonight&show_icons=true&rank_icon=github
-        - card: stats
-          file: stats-buefy.svg
-          options: username=trimclain&theme=buefy&show_icons=true&rank_icon=github
-        - card: stats
-          file: stats-default.svg
-          options: username=trimclain&show_icons=true&rank_icon=github
-        - card: top-langs
-          file: top-langs-tokyonight.svg
-          options: username=trimclain&theme=tokyonight&langs_count=8&size_weight=0.5&count_weight=0.5&layout=compact&card_width=200&hide=jupyter%20notebook
-        - card: top-langs
-          file: top-langs-buefy.svg
-          options: username=trimclain&theme=buefy&langs_count=8&size_weight=0.5&count_weight=0.5&layout=compact&card_width=200&hide=jupyter%20notebook
-        - card: top-langs
-          file: top-langs-default.svg
-          options: username=trimclain&langs_count=8&size_weight=0.5&count_weight=0.5&layout=compact&card_width=200&hide=jupyter%20notebook
-        - card: pin
-          file: pin-getnf-getnf-tokyonight.svg
-          options: username=getnf&repo=getnf&theme=tokyonight&show_owner=true
-        - card: pin
-          file: pin-getnf-getnf-buefy.svg
-          options: username=getnf&repo=getnf&theme=buefy&show_owner=true
-        - card: pin
-          file: pin-getnf-getnf-default.svg
-          options: username=getnf&repo=getnf
-        - card: pin
-          file: pin-trimclain-builder.nvim-tokyonight.svg
-          options: username=trimclain&repo=builder.nvim&theme=tokyonight
-        - card: pin
-          file: pin-trimclain-builder.nvim-buefy.svg
-          options: username=trimclain&repo=builder.nvim&theme=buefy
-        - card: pin
-          file: pin-trimclain-builder.nvim-default.svg
-          options: username=trimclain&repo=builder.nvim
-        - card: pin
-          file: pin-trimclain-.dotfiles-tokyonight.svg
-          options: username=trimclain&repo=.dotfiles&theme=tokyonight
-        - card: pin
-          file: pin-trimclain-.dotfiles-buefy.svg
-          options: username=trimclain&repo=.dotfiles&theme=buefy
-        - card: pin
-          file: pin-trimclain-.dotfiles-default.svg
-          options: username=trimclain&repo=.dotfiles
-        - card: pin
-          file: pin-trimclain-ncm-tokyonight.svg
-          options: username=trimclain&repo=ncm&theme=tokyonight
-        - card: pin
-          file: pin-trimclain-ncm-buefy.svg
-          options: username=trimclain&repo=ncm&theme=buefy
-        - card: pin
-          file: pin-trimclain-ncm-default.svg
-          options: username=trimclain&repo=ncm
-        - card: pin
-          file: pin-trimclain-wdt-tokyonight.svg
-          options: username=trimclain&repo=wdt&theme=tokyonight&description_lines_count=1
-        - card: pin
-          file: pin-trimclain-wdt-buefy.svg
-          options: username=trimclain&repo=wdt&theme=buefy
-        - card: pin
-          file: pin-trimclain-wdt-default.svg
-          options: username=trimclain&repo=wdt
-        - card: pin
-          file: pin-trimclain-simple-converter-tokyonight.svg
-          options: username=trimclain&repo=simple-converter&theme=tokyonight
-        - card: pin
-          file: pin-trimclain-simple-converter-buefy.svg
-          options: username=trimclain&repo=simple-converter&theme=buefy
-        - card: pin
-          file: pin-trimclain-simple-converter-default.svg
-          options: username=trimclain&repo=simple-converter
-        - card: pin
-          file: pin-trimclain-ytd-tokyonight.svg
-          options: username=trimclain&repo=ytd&theme=tokyonight
-        - card: pin
-          file: pin-trimclain-ytd-buefy.svg
-          options: username=trimclain&repo=ytd&theme=buefy
-        - card: pin
-          file: pin-trimclain-ytd-default.svg
-          options: username=trimclain&repo=ytd
-        - card: pin
-          file: pin-trimclain-yev-tokyonight.svg
-          options: username=trimclain&repo=yev&theme=tokyonight
-        - card: pin
-          file: pin-trimclain-yev-buefy.svg
-          options: username=trimclain&repo=yev&theme=buefy
-        - card: pin
-          file: pin-trimclain-yev-default.svg
-          options: username=trimclain&repo=yev
-        - card: pin
-          file: pin-trimclain-archinstall-tokyonight.svg
-          options: username=trimclain&repo=archinstall&theme=tokyonight
-        - card: pin
-          file: pin-trimclain-archinstall-buefy.svg
-          options: username=trimclain&repo=archinstall&theme=buefy
-        - card: pin
-          file: pin-trimclain-archinstall-default.svg
-          options: username=trimclain&repo=archinstall
-        - card: pin
-          file: pin-trimclain-pctl-tokyonight.svg
-          options: username=trimclain&repo=pctl&theme=tokyonight
-        - card: pin
-          file: pin-trimclain-pctl-buefy.svg
-          options: username=trimclain&repo=pctl&theme=buefy
-        - card: pin
-          file: pin-trimclain-pctl-default.svg
-          options: username=trimclain&repo=pctl
-
     steps:
-      - name: Generate card
-        uses: stats-organization/github-readme-stats-action@v2
+      # Install the card renderer once instead of once per card. This runs the
+      # same code as stats-organization/github-readme-stats-action@v2.
+      - name: Check out card renderer
+        uses: actions/checkout@v4
         with:
-          card: ${{ matrix.card }}
-          options: ${{ matrix.options }}
-          path: dist/${{ matrix.file }}
-          token: ${{ secrets.GITHUB_TOKEN }}
-          # Reject API error cards so they cannot replace a previously valid SVG.
-          fail_on_error: true
+          repository: stats-organization/github-readme-stats-action
+          ref: v2
+          path: .renderer
+          persist-credentials: false
 
-      - name: Upload card
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: .renderer/package.json
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .renderer/package.json
+
+      - name: Install renderer dependencies
+        working-directory: .renderer
+        run: pnpm install --frozen-lockfile --prod --ignore-scripts
+
+      # One line per SVG: <card> <file> <options>.
+      # 12 cards, each with dark, light, and default variants. Keep options
+      # separate: some variants intentionally have different settings.
+      # When adding a card, also add its corresponding image URLs to README.md.
+      - name: Generate cards
+        env:
+          PAT_1: ${{ secrets.GITHUB_TOKEN }}
+          FETCH_MULTI_PAGE_STARS: "10"
+          # Empty uses the core library installed above instead of running
+          # npm install again for every card (the action defaults to "v2").
+          INPUT_CORE_VERSION: ""
+          # Reject API error cards so they cannot replace a previously valid SVG.
+          INPUT_FAIL_ON_ERROR: "true"
+          CARDS: |
+            stats stats-tokyonight.svg username=trimclain&theme=tokyonight&show_icons=true&rank_icon=github
+            stats stats-buefy.svg username=trimclain&theme=buefy&show_icons=true&rank_icon=github
+            stats stats-default.svg username=trimclain&show_icons=true&rank_icon=github
+            top-langs top-langs-tokyonight.svg username=trimclain&theme=tokyonight&langs_count=8&size_weight=0.5&count_weight=0.5&layout=compact&card_width=200&hide=jupyter%20notebook
+            top-langs top-langs-buefy.svg username=trimclain&theme=buefy&langs_count=8&size_weight=0.5&count_weight=0.5&layout=compact&card_width=200&hide=jupyter%20notebook
+            top-langs top-langs-default.svg username=trimclain&langs_count=8&size_weight=0.5&count_weight=0.5&layout=compact&card_width=200&hide=jupyter%20notebook
+            pin pin-getnf-getnf-tokyonight.svg username=getnf&repo=getnf&theme=tokyonight&show_owner=true
+            pin pin-getnf-getnf-buefy.svg username=getnf&repo=getnf&theme=buefy&show_owner=true
+            pin pin-getnf-getnf-default.svg username=getnf&repo=getnf
+            pin pin-trimclain-builder.nvim-tokyonight.svg username=trimclain&repo=builder.nvim&theme=tokyonight
+            pin pin-trimclain-builder.nvim-buefy.svg username=trimclain&repo=builder.nvim&theme=buefy
+            pin pin-trimclain-builder.nvim-default.svg username=trimclain&repo=builder.nvim
+            pin pin-trimclain-.dotfiles-tokyonight.svg username=trimclain&repo=.dotfiles&theme=tokyonight
+            pin pin-trimclain-.dotfiles-buefy.svg username=trimclain&repo=.dotfiles&theme=buefy
+            pin pin-trimclain-.dotfiles-default.svg username=trimclain&repo=.dotfiles
+            pin pin-trimclain-ncm-tokyonight.svg username=trimclain&repo=ncm&theme=tokyonight
+            pin pin-trimclain-ncm-buefy.svg username=trimclain&repo=ncm&theme=buefy
+            pin pin-trimclain-ncm-default.svg username=trimclain&repo=ncm
+            pin pin-trimclain-wdt-tokyonight.svg username=trimclain&repo=wdt&theme=tokyonight&description_lines_count=1
+            pin pin-trimclain-wdt-buefy.svg username=trimclain&repo=wdt&theme=buefy
+            pin pin-trimclain-wdt-default.svg username=trimclain&repo=wdt
+            pin pin-trimclain-simple-converter-tokyonight.svg username=trimclain&repo=simple-converter&theme=tokyonight
+            pin pin-trimclain-simple-converter-buefy.svg username=trimclain&repo=simple-converter&theme=buefy
+            pin pin-trimclain-simple-converter-default.svg username=trimclain&repo=simple-converter
+            pin pin-trimclain-ytd-tokyonight.svg username=trimclain&repo=ytd&theme=tokyonight
+            pin pin-trimclain-ytd-buefy.svg username=trimclain&repo=ytd&theme=buefy
+            pin pin-trimclain-ytd-default.svg username=trimclain&repo=ytd
+            pin pin-trimclain-yev-tokyonight.svg username=trimclain&repo=yev&theme=tokyonight
+            pin pin-trimclain-yev-buefy.svg username=trimclain&repo=yev&theme=buefy
+            pin pin-trimclain-yev-default.svg username=trimclain&repo=yev
+            pin pin-trimclain-archinstall-tokyonight.svg username=trimclain&repo=archinstall&theme=tokyonight
+            pin pin-trimclain-archinstall-buefy.svg username=trimclain&repo=archinstall&theme=buefy
+            pin pin-trimclain-archinstall-default.svg username=trimclain&repo=archinstall
+            pin pin-trimclain-pctl-tokyonight.svg username=trimclain&repo=pctl&theme=tokyonight
+            pin pin-trimclain-pctl-buefy.svg username=trimclain&repo=pctl&theme=buefy
+            pin pin-trimclain-pctl-default.svg username=trimclain&repo=pctl
+        run: |
+          mkdir -p dist
+          failed=0
+          while read -r card file options; do
+            [ -n "$card" ] || continue
+            echo "::group::$file"
+            # A failed card must not stop the remaining ones.
+            if ! INPUT_CARD="$card" INPUT_OPTIONS="$options" INPUT_PATH="dist/$file" \
+                GITHUB_OUTPUT=/dev/null node .renderer/index.js < /dev/null; then
+              echo "::error::Failed to generate $file"
+              rm -f "dist/$file"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done <<< "$CARDS"
+          exit "$failed"
+
+      # Upload whatever succeeded, even if some cards failed.
+      - name: Upload stats cards
+        if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
-          name: profile-graphics-${{ matrix.file }}
+          name: profile-graphics-readme-stats
           path: dist/*.svg
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 1
 
   publish:
