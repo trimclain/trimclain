@@ -109,8 +109,9 @@ jobs:
         run: pnpm install --frozen-lockfile --prod --ignore-scripts
 
       # One line per SVG: <card> <file> <options>.
-      # 12 cards, each with dark, light, and default variants. Keep options
-      # separate: some variants intentionally have different settings.
+      # 12 cards, each with dark and light variants; the README also uses the
+      # light one as its fallback. Keep options separate: some variants
+      # intentionally have different settings.
       # When adding a card, also add its corresponding image URLs to README.md.
       - name: Generate cards
         env:
@@ -125,40 +126,28 @@ jobs:
           CARDS: |
             stats stats-tokyonight.svg username=trimclain&theme=tokyonight&show_icons=true&rank_icon=github
             stats stats-buefy.svg username=trimclain&theme=buefy&show_icons=true&rank_icon=github
-            stats stats-default.svg username=trimclain&show_icons=true&rank_icon=github
             top-langs top-langs-tokyonight.svg username=trimclain&theme=tokyonight&langs_count=8&size_weight=0.5&count_weight=0.5&layout=compact&card_width=200&hide=jupyter%20notebook
             top-langs top-langs-buefy.svg username=trimclain&theme=buefy&langs_count=8&size_weight=0.5&count_weight=0.5&layout=compact&card_width=200&hide=jupyter%20notebook
-            top-langs top-langs-default.svg username=trimclain&langs_count=8&size_weight=0.5&count_weight=0.5&layout=compact&card_width=200&hide=jupyter%20notebook
             pin pin-getnf-getnf-tokyonight.svg username=getnf&repo=getnf&theme=tokyonight&show_owner=true
             pin pin-getnf-getnf-buefy.svg username=getnf&repo=getnf&theme=buefy&show_owner=true
-            pin pin-getnf-getnf-default.svg username=getnf&repo=getnf
             pin pin-trimclain-builder.nvim-tokyonight.svg username=trimclain&repo=builder.nvim&theme=tokyonight
             pin pin-trimclain-builder.nvim-buefy.svg username=trimclain&repo=builder.nvim&theme=buefy
-            pin pin-trimclain-builder.nvim-default.svg username=trimclain&repo=builder.nvim
             pin pin-trimclain-.dotfiles-tokyonight.svg username=trimclain&repo=.dotfiles&theme=tokyonight
             pin pin-trimclain-.dotfiles-buefy.svg username=trimclain&repo=.dotfiles&theme=buefy
-            pin pin-trimclain-.dotfiles-default.svg username=trimclain&repo=.dotfiles
             pin pin-trimclain-ncm-tokyonight.svg username=trimclain&repo=ncm&theme=tokyonight
             pin pin-trimclain-ncm-buefy.svg username=trimclain&repo=ncm&theme=buefy
-            pin pin-trimclain-ncm-default.svg username=trimclain&repo=ncm
             pin pin-trimclain-wdt-tokyonight.svg username=trimclain&repo=wdt&theme=tokyonight&description_lines_count=1
             pin pin-trimclain-wdt-buefy.svg username=trimclain&repo=wdt&theme=buefy
-            pin pin-trimclain-wdt-default.svg username=trimclain&repo=wdt
             pin pin-trimclain-simple-converter-tokyonight.svg username=trimclain&repo=simple-converter&theme=tokyonight
             pin pin-trimclain-simple-converter-buefy.svg username=trimclain&repo=simple-converter&theme=buefy
-            pin pin-trimclain-simple-converter-default.svg username=trimclain&repo=simple-converter
             pin pin-trimclain-ytd-tokyonight.svg username=trimclain&repo=ytd&theme=tokyonight
             pin pin-trimclain-ytd-buefy.svg username=trimclain&repo=ytd&theme=buefy
-            pin pin-trimclain-ytd-default.svg username=trimclain&repo=ytd
             pin pin-trimclain-yev-tokyonight.svg username=trimclain&repo=yev&theme=tokyonight
             pin pin-trimclain-yev-buefy.svg username=trimclain&repo=yev&theme=buefy
-            pin pin-trimclain-yev-default.svg username=trimclain&repo=yev
             pin pin-trimclain-archinstall-tokyonight.svg username=trimclain&repo=archinstall&theme=tokyonight
             pin pin-trimclain-archinstall-buefy.svg username=trimclain&repo=archinstall&theme=buefy
-            pin pin-trimclain-archinstall-default.svg username=trimclain&repo=archinstall
             pin pin-trimclain-pctl-tokyonight.svg username=trimclain&repo=pctl&theme=tokyonight
             pin pin-trimclain-pctl-buefy.svg username=trimclain&repo=pctl&theme=buefy
-            pin pin-trimclain-pctl-default.svg username=trimclain&repo=pctl
         run: |
           mkdir -p dist logs
           # Cards mostly wait on the GitHub API, so render several at once.

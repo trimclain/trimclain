@@ -16,7 +16,7 @@
       srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/stats-buefy.svg"
       media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
     />
-    <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/stats-default.svg"/>
+    <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/stats-buefy.svg"/>
   </picture>
 
   <!-- Top Languages -->
@@ -29,7 +29,7 @@
       srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/top-langs-buefy.svg"
       media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
     />
-    <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/top-langs-default.svg"/>
+    <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/top-langs-buefy.svg"/>
   </picture>
 </p>
 
@@ -118,7 +118,7 @@
         srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-getnf-getnf-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-getnf-getnf-default.svg"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-getnf-getnf-buefy.svg"/>
     </picture>
   </a>
 
@@ -132,7 +132,7 @@
         srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-builder.nvim-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-builder.nvim-default.svg"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-builder.nvim-buefy.svg"/>
     </picture>
   </a>
 </p>
@@ -149,7 +149,7 @@
         srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-.dotfiles-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-.dotfiles-default.svg"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-.dotfiles-buefy.svg"/>
     </picture>
   </a>
 
@@ -163,7 +163,7 @@
         srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-ncm-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-ncm-default.svg"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-ncm-buefy.svg"/>
     </picture>
   </a>
 </p>
@@ -180,7 +180,7 @@
         srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-wdt-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-wdt-default.svg"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-wdt-buefy.svg"/>
     </picture>
   </a>
 
@@ -194,7 +194,7 @@
         srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-simple-converter-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-simple-converter-default.svg"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-simple-converter-buefy.svg"/>
     </picture>
   </a>
 </p>
@@ -211,7 +211,7 @@
         srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-ytd-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-ytd-default.svg"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-ytd-buefy.svg"/>
     </picture>
   </a>
 
@@ -225,7 +225,7 @@
         srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-yev-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-yev-default.svg"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-yev-buefy.svg"/>
     </picture>
   </a>
 </p>
@@ -242,7 +242,7 @@
         srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-archinstall-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-archinstall-default.svg"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-archinstall-buefy.svg"/>
     </picture>
   </a>
 
@@ -256,7 +256,7 @@
         srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-pctl-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-pctl-default.svg"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-pctl-buefy.svg"/>
     </picture>
   </a>
 </p>
