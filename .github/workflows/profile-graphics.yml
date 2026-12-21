@@ -1,35 +1,33 @@
 name: Generate profile graphics
 
 on:
-  # run automatically every 24 hours
+  # Refresh all graphics daily at midnight UTC (scheduled runs may be delayed).
   schedule:
     - cron: "0 */24 * * *"
 
-  # allows to manually run the job at any time
+  # Allow a refresh from the Actions tab.
   workflow_dispatch:
 
-  # run on every push on the main branch
+  # Generate new files when changes reach main.
   push:
     branches:
     - main
-# Queue workflow runs so their publishing jobs cannot displace each other.
+
+# Serialize workflow runs so an older run cannot overwrite newer graphics.
 concurrency:
   group: profile-graphics
   cancel-in-progress: false
 
+# Generators run independently; only the final publisher writes to output.
 jobs:
   snake:
     permissions:
-      contents: write
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # Both jobs update the same branch; serialize them to avoid lost updates.
-    concurrency:
-      group: profile-graphics-output
-      cancel-in-progress: false
 
     steps:
-      # generates a snake game from a github user (<github_user_name>) contributions graph, output a svg animation at <svg_out_path>
+      # Keep these filenames stable: the README links directly to them.
       - name: generate github-contribution-grid-snake.svg
         uses: Platane/snk/svg-only@v3
         with:
@@ -38,26 +36,23 @@ jobs:
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
-      - name: Publish snake graphics
-        uses: peaceiris/actions-gh-pages@v4
+      # Artifacts transfer SVGs to the publisher; they are not the README image URLs.
+      - name: Upload snake graphics
+        uses: actions/upload-artifact@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: output
-          publish_dir: dist
-          keep_files: true
-          enable_jekyll: true
-          commit_message: "chore(graphics): update snake graphics"
+          name: profile-graphics-snake
+          path: dist/*.svg
+          if-no-files-found: error
+          retention-days: 1
 
   streak:
     permissions:
-      contents: write
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    concurrency:
-      group: profile-graphics-output
-      cancel-in-progress: false
 
     steps:
+      # The README selects a theme with <picture>; light is also its fallback.
       - name: Generate dark streak stats
         uses: DenverCoder1/github-readme-streak-stats@v1
         with:
@@ -72,12 +67,185 @@ jobs:
           path: dist/streak.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Publish streak graphics
+      - name: Upload streak graphics
+        uses: actions/upload-artifact@v4
+        with:
+          name: profile-graphics-streak
+          path: dist/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  readme-stats:
+    name: Generate ${{ matrix.file }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      # A failed card must not cancel the remaining variants.
+      fail-fast: false
+      # Limit simultaneous API requests and runner usage.
+      max-parallel: 4
+      # Each entry produces one SVG: 12 cards, each with dark, light, and default variants.
+      # Keep options separate: some variants intentionally have different settings.
+      # When adding a card, also add its corresponding image URLs to README.md.
+      matrix:
+        include:
+        - card: stats
+          file: stats-tokyonight.svg
+          options: username=trimclain&theme=tokyonight&show_icons=true&rank_icon=github
+        - card: stats
+          file: stats-buefy.svg
+          options: username=trimclain&theme=buefy&show_icons=true&rank_icon=github
+        - card: stats
+          file: stats-default.svg
+          options: username=trimclain&show_icons=true&rank_icon=github
+        - card: top-langs
+          file: top-langs-tokyonight.svg
+          options: username=trimclain&theme=tokyonight&langs_count=8&size_weight=0.5&count_weight=0.5&layout=compact&card_width=200&hide=jupyter%20notebook
+        - card: top-langs
+          file: top-langs-buefy.svg
+          options: username=trimclain&theme=buefy&langs_count=8&size_weight=0.5&count_weight=0.5&layout=compact&card_width=200&hide=jupyter%20notebook
+        - card: top-langs
+          file: top-langs-default.svg
+          options: username=trimclain&langs_count=8&size_weight=0.5&count_weight=0.5&layout=compact&card_width=200&hide=jupyter%20notebook
+        - card: pin
+          file: pin-getnf-getnf-tokyonight.svg
+          options: username=getnf&repo=getnf&theme=tokyonight&show_owner=true
+        - card: pin
+          file: pin-getnf-getnf-buefy.svg
+          options: username=getnf&repo=getnf&theme=buefy&show_owner=true
+        - card: pin
+          file: pin-getnf-getnf-default.svg
+          options: username=getnf&repo=getnf
+        - card: pin
+          file: pin-trimclain-builder.nvim-tokyonight.svg
+          options: username=trimclain&repo=builder.nvim&theme=tokyonight
+        - card: pin
+          file: pin-trimclain-builder.nvim-buefy.svg
+          options: username=trimclain&repo=builder.nvim&theme=buefy
+        - card: pin
+          file: pin-trimclain-builder.nvim-default.svg
+          options: username=trimclain&repo=builder.nvim
+        - card: pin
+          file: pin-trimclain-.dotfiles-tokyonight.svg
+          options: username=trimclain&repo=.dotfiles&theme=tokyonight
+        - card: pin
+          file: pin-trimclain-.dotfiles-buefy.svg
+          options: username=trimclain&repo=.dotfiles&theme=buefy
+        - card: pin
+          file: pin-trimclain-.dotfiles-default.svg
+          options: username=trimclain&repo=.dotfiles
+        - card: pin
+          file: pin-trimclain-ncm-tokyonight.svg
+          options: username=trimclain&repo=ncm&theme=tokyonight
+        - card: pin
+          file: pin-trimclain-ncm-buefy.svg
+          options: username=trimclain&repo=ncm&theme=buefy
+        - card: pin
+          file: pin-trimclain-ncm-default.svg
+          options: username=trimclain&repo=ncm
+        - card: pin
+          file: pin-trimclain-wdt-tokyonight.svg
+          options: username=trimclain&repo=wdt&theme=tokyonight&description_lines_count=1
+        - card: pin
+          file: pin-trimclain-wdt-buefy.svg
+          options: username=trimclain&repo=wdt&theme=buefy
+        - card: pin
+          file: pin-trimclain-wdt-default.svg
+          options: username=trimclain&repo=wdt
+        - card: pin
+          file: pin-trimclain-simple-converter-tokyonight.svg
+          options: username=trimclain&repo=simple-converter&theme=tokyonight
+        - card: pin
+          file: pin-trimclain-simple-converter-buefy.svg
+          options: username=trimclain&repo=simple-converter&theme=buefy
+        - card: pin
+          file: pin-trimclain-simple-converter-default.svg
+          options: username=trimclain&repo=simple-converter
+        - card: pin
+          file: pin-trimclain-ytd-tokyonight.svg
+          options: username=trimclain&repo=ytd&theme=tokyonight
+        - card: pin
+          file: pin-trimclain-ytd-buefy.svg
+          options: username=trimclain&repo=ytd&theme=buefy
+        - card: pin
+          file: pin-trimclain-ytd-default.svg
+          options: username=trimclain&repo=ytd
+        - card: pin
+          file: pin-trimclain-yev-tokyonight.svg
+          options: username=trimclain&repo=yev&theme=tokyonight
+        - card: pin
+          file: pin-trimclain-yev-buefy.svg
+          options: username=trimclain&repo=yev&theme=buefy
+        - card: pin
+          file: pin-trimclain-yev-default.svg
+          options: username=trimclain&repo=yev
+        - card: pin
+          file: pin-trimclain-archinstall-tokyonight.svg
+          options: username=trimclain&repo=archinstall&theme=tokyonight
+        - card: pin
+          file: pin-trimclain-archinstall-buefy.svg
+          options: username=trimclain&repo=archinstall&theme=buefy
+        - card: pin
+          file: pin-trimclain-archinstall-default.svg
+          options: username=trimclain&repo=archinstall
+        - card: pin
+          file: pin-trimclain-pctl-tokyonight.svg
+          options: username=trimclain&repo=pctl&theme=tokyonight
+        - card: pin
+          file: pin-trimclain-pctl-buefy.svg
+          options: username=trimclain&repo=pctl&theme=buefy
+        - card: pin
+          file: pin-trimclain-pctl-default.svg
+          options: username=trimclain&repo=pctl
+
+    steps:
+      - name: Generate card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: ${{ matrix.card }}
+          options: ${{ matrix.options }}
+          path: dist/${{ matrix.file }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          # Reject API error cards so they cannot replace a previously valid SVG.
+          fail_on_error: true
+
+      - name: Upload card
+        uses: actions/upload-artifact@v4
+        with:
+          name: profile-graphics-${{ matrix.file }}
+          path: dist/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Publish profile graphics
+    # Wait for every generator, then publish all available successful results once.
+    needs: [snake, streak, readme-stats]
+    # Publish successful results even when another generator fails.
+    if: ${{ always() && !cancelled() }}
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download generated graphics
+        uses: actions/download-artifact@v4
+        with:
+          # All uploads must use this prefix and unique SVG filenames.
+          pattern: profile-graphics-*
+          merge-multiple: true
+          path: dist
+
+      - name: Publish graphics to the output branch
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          # README images are served from this branch via raw.githubusercontent.com.
           publish_branch: output
           publish_dir: dist
+          # Retain previous images when a generator fails or produces no replacement.
           keep_files: true
           enable_jekyll: true
-          commit_message: "chore(graphics): update streak graphics"
+          commit_message: "chore(graphics): update profile graphics"

@@ -9,27 +9,27 @@
   <!-- Github Stats -->
   <picture>
     <source
-      srcset="https://my-github-readme-stats-dusky.vercel.app/api?username=trimclain&theme=tokyonight&show_icons=true&rank_icon=github"
+      srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/stats-tokyonight.svg"
       media="(prefers-color-scheme: dark)"
     />
     <source
-      srcset="https://my-github-readme-stats-dusky.vercel.app/api?username=trimclain&theme=buefy&show_icons=true&rank_icon=github"
+      srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/stats-buefy.svg"
       media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
     />
-    <img src="https://my-github-readme-stats-dusky.vercel.app/api?username=trimclain&show_icons=true&rank_icon=github"/>
+    <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/stats-default.svg"/>
   </picture>
 
   <!-- Top Languages -->
   <picture>
     <source
-      srcset="https://my-github-readme-stats-dusky.vercel.app/api/top-langs/?username=trimclain&theme=tokyonight&langs_count=8&size_weight=0.5&count_weight=0.5&layout=compact&card_width=200&hide=jupyter%20notebook"
+      srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/top-langs-tokyonight.svg"
       media="(prefers-color-scheme: dark)"
     />
     <source
-      srcset="https://my-github-readme-stats-dusky.vercel.app/api/top-langs/?username=trimclain&theme=buefy&langs_count=8&size_weight=0.5&count_weight=0.5&layout=compact&card_width=200&hide=jupyter%20notebook"
+      srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/top-langs-buefy.svg"
       media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
     />
-    <img src="https://my-github-readme-stats-dusky.vercel.app/api/top-langs/?username=trimclain&langs_count=8&size_weight=0.5&count_weight=0.5&layout=compact&card_width=200&hide=jupyter%20notebook"/>
+    <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/top-langs-default.svg"/>
   </picture>
 </p>
 
@@ -111,28 +111,28 @@
   <a href="https://github.com/getnf/getnf" target="_blank">
     <picture>
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=getnf&repo=getnf&theme=tokyonight&show_owner=true"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-getnf-getnf-tokyonight.svg"
         media="(prefers-color-scheme: dark)"
       />
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=getnf&repo=getnf&theme=buefy&show_owner=true"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-getnf-getnf-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=getnf&repo=getnf"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-getnf-getnf-default.svg"/>
     </picture>
   </a>
 
   <a href="https://github.com/trimclain/builder.nvim" target="_blank">
     <picture>
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=builder.nvim&theme=tokyonight"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-builder.nvim-tokyonight.svg"
         media="(prefers-color-scheme: dark)"
       />
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=builder.nvim&theme=buefy"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-builder.nvim-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=builder.nvim"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-builder.nvim-default.svg"/>
     </picture>
   </a>
 </p>
@@ -142,28 +142,28 @@
   <a href="https://github.com/trimclain/.dotfiles" target="_blank">
     <picture>
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=.dotfiles&theme=tokyonight"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-.dotfiles-tokyonight.svg"
         media="(prefers-color-scheme: dark)"
       />
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=.dotfiles&theme=buefy"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-.dotfiles-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=.dotfiles"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-.dotfiles-default.svg"/>
     </picture>
   </a>
 
   <a href="https://github.com/trimclain/ncm" target="_blank">
     <picture>
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=ncm&theme=tokyonight"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-ncm-tokyonight.svg"
         media="(prefers-color-scheme: dark)"
       />
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=ncm&theme=buefy"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-ncm-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=ncm"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-ncm-default.svg"/>
     </picture>
   </a>
 </p>
@@ -173,28 +173,28 @@
   <a href="https://github.com/trimclain/wdt" target="_blank">
     <picture>
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=wdt&theme=tokyonight&description_lines_count=1"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-wdt-tokyonight.svg"
         media="(prefers-color-scheme: dark)"
       />
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=wdt&theme=buefy"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-wdt-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=wdt"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-wdt-default.svg"/>
     </picture>
   </a>
 
   <a href="https://github.com/trimclain/simple-converter" target="_blank">
     <picture>
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=simple-converter&theme=tokyonight"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-simple-converter-tokyonight.svg"
         media="(prefers-color-scheme: dark)"
       />
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=simple-converter&theme=buefy"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-simple-converter-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=simple-converter"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-simple-converter-default.svg"/>
     </picture>
   </a>
 </p>
@@ -204,28 +204,28 @@
   <a href="https://github.com/trimclain/ytd" target="_blank">
     <picture>
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=ytd&theme=tokyonight"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-ytd-tokyonight.svg"
         media="(prefers-color-scheme: dark)"
       />
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=ytd&theme=buefy"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-ytd-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=ytd"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-ytd-default.svg"/>
     </picture>
   </a>
 
   <a href="https://github.com/trimclain/yev" target="_blank">
     <picture>
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=yev&theme=tokyonight"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-yev-tokyonight.svg"
         media="(prefers-color-scheme: dark)"
       />
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=yev&theme=buefy"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-yev-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=yev"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-yev-default.svg"/>
     </picture>
   </a>
 </p>
@@ -235,28 +235,28 @@
   <a href="https://github.com/trimclain/archinstall" target="_blank">
     <picture>
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=archinstall&theme=tokyonight"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-archinstall-tokyonight.svg"
         media="(prefers-color-scheme: dark)"
       />
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=archinstall&theme=buefy"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-archinstall-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=archinstall"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-archinstall-default.svg"/>
     </picture>
   </a>
 
   <a href="https://github.com/trimclain/pctl" target="_blank">
     <picture>
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=pctl&theme=tokyonight"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-pctl-tokyonight.svg"
         media="(prefers-color-scheme: dark)"
       />
       <source
-        srcset="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=pctl&theme=buefy"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-pctl-buefy.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://my-github-readme-stats-dusky.vercel.app/api/pin/?username=trimclain&repo=pctl"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/pin-trimclain-pctl-default.svg"/>
     </picture>
   </a>
 </p>
