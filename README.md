@@ -86,14 +86,14 @@
   <a href="https://git.io/streak-stats" target="_blank">
     <picture>
       <source
-        srcset="https://github-readme-streak-stats-sigma-puce.vercel.app?user=trimclain&theme=tokyonight"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/streak-dark.svg"
         media="(prefers-color-scheme: dark)"
       />
       <source
-        srcset="https://github-readme-streak-stats-sigma-puce.vercel.app?user=trimclain&theme=buefy"
+        srcset="https://raw.githubusercontent.com/trimclain/trimclain/output/streak.svg"
         media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
       />
-      <img src="https://github-readme-streak-stats-sigma-puce.vercel.app?user=trimclain" alt="GitHub Streak"/>
+      <img src="https://raw.githubusercontent.com/trimclain/trimclain/output/streak.svg" alt="GitHub Streak"/>
     </picture>
   </a>
 </p>
