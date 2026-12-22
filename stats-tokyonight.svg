@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">Arthur McLain&#39;s GitHub Stats, Rank: A-</title>
-        <desc id="descId">Total Stars Earned: 72, Total Commits  (last year) : 2053, Total PRs: 91, Total Issues: 40, Contributed to (last year): 12</desc>
+        <desc id="descId">Total Stars Earned: 72, Total Commits  (last year) : 2118, Total PRs: 91, Total Issues: 40, Contributed to (last year): 12</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 78.86013134611191;
+        stroke-dashoffset: 78.83683527111282;
       }
     }
   
